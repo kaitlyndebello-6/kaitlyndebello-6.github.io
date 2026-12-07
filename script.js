@@ -27,6 +27,7 @@ if (menuToggle && navLinks) {
             isOpen ? "true" : "false"
         );
 
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
         menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
@@ -44,6 +45,7 @@ if (menuToggle && navLinks) {
                 "false"
             );
 
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
             menuToggle.textContent = "☰";
         });
 
@@ -129,26 +131,3 @@ window.addEventListener(
 );
 
 updateActiveNavigation();
-
-
-// ========================================
-// PREVENT PLACEHOLDER LINKS
-// ========================================
-
-// LinkedIn and Portfolio appear on Katie's résumé,
-// but their URLs were not available in the supplied
-// résumé text. Until the real URLs are inserted,
-// prevent the placeholder "#" links from jumping
-// to the top of the page.
-
-document.querySelectorAll(".needs-link").forEach((link) => {
-
-    link.addEventListener("click", (event) => {
-
-        if (link.getAttribute("href") === "#") {
-            event.preventDefault();
-        }
-
-    });
-
-});

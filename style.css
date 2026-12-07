@@ -200,23 +200,6 @@ a:hover {
     margin-top: 12px;
 }
 
-.profile-links a {
-    font-size: 15px;
-}
-
-.profile-links a:not(:last-child)::after {
-    content: " ·";
-
-    color: #aaaaaa;
-
-    margin-left: 14px;
-}
-
-.needs-link {
-    cursor: default;
-}
-
-
 /* ================================
    SECTIONS
 ================================ */
@@ -546,7 +529,7 @@ footer p {
    TABLET / MOBILE
 ================================ */
 
-@media (max-width: 720px) {
+@media (max-width: 850px) {
 
     .nav-container {
         width: min(100% - 30px, 850px);
@@ -656,10 +639,6 @@ footer p {
 
     .profile-links {
         gap: 5px 10px;
-    }
-
-    .profile-links a:not(:last-child)::after {
-        margin-left: 8px;
     }
 
     .back-to-top {
