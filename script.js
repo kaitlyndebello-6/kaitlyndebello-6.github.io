@@ -1,133 +1,42 @@
-// ========================================
-// FOOTER YEAR
-// ========================================
+document.querySelector("#year").textContent = new Date().getFullYear();
 
-const yearElement = document.getElementById("year");
+const menuToggle = document.querySelector("#menu-toggle");
+const navLinks = document.querySelector("#nav-links");
+const navigationLinks = [...navLinks.querySelectorAll("a")];
+const navbar = document.querySelector(".navbar");
+const backToTop = document.querySelector("#back-to-top");
+const sections = [...document.querySelectorAll("main section[id]")];
 
-if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+function setMenuOpen(isOpen) {
+    navLinks.classList.toggle("open", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    menuToggle.textContent = isOpen ? "×" : "☰";
 }
 
+menuToggle.dataset.ready = "";
+menuToggle.addEventListener("click", () => setMenuOpen(!navLinks.classList.contains("open")));
+navigationLinks.forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+navbar.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenuOpen(false);
+        menuToggle.focus();
+    }
+});
 
-// ========================================
-// MOBILE NAVIGATION
-// ========================================
+backToTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
 
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-
-if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", () => {
-
-        const isOpen = navLinks.classList.toggle("open");
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            isOpen ? "true" : "false"
-        );
-
-        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-        menuToggle.textContent = isOpen ? "×" : "☰";
-    });
-
-
-    // Close the menu after clicking a navigation link.
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-
-        link.addEventListener("click", () => {
-
-            navLinks.classList.remove("open");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
-            menuToggle.setAttribute("aria-label", "Open navigation menu");
-            menuToggle.textContent = "☰";
-        });
-
-    });
-
-}
-
-
-// ========================================
-// BACK TO TOP BUTTON
-// ========================================
-
-const backToTop = document.getElementById("back-to-top");
-
-if (backToTop) {
-
-    window.addEventListener("scroll", () => {
-
-        if (window.scrollY > 500) {
-            backToTop.classList.add("visible");
-        } else {
-            backToTop.classList.remove("visible");
-        }
-
-    });
-
-
-    backToTop.addEventListener("click", () => {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-}
-
-
-// ========================================
-// ACTIVE NAVIGATION SECTION
-// ========================================
-
-const sections = document.querySelectorAll("section[id]");
-const navigationLinks =
-    document.querySelectorAll(".nav-links a");
-
-
-function updateActiveNavigation() {
-
-    let currentSection = "";
-
-    sections.forEach((section) => {
-
-        const sectionTop = section.offsetTop - 130;
-
-        if (window.scrollY >= sectionTop) {
-            currentSection = section.getAttribute("id");
-        }
-
-    });
-
-
+function updateNavigation() {
+    backToTop.classList.toggle("visible", window.scrollY > 500);
+    const section = sections.findLast((item) => item.getBoundingClientRect().top <= navbar.offsetHeight + 32);
     navigationLinks.forEach((link) => {
-
-        link.classList.remove("active");
-
-        if (
-            link.getAttribute("href") ===
-            `#${currentSection}`
-        ) {
-            link.classList.add("active");
+        if (link.hash === `#${section?.id}`) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
         }
-
     });
-
 }
 
-
-window.addEventListener(
-    "scroll",
-    updateActiveNavigation
-);
-
-updateActiveNavigation();
+window.addEventListener("scroll", updateNavigation, { passive: true });
+updateNavigation();
