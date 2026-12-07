@@ -74,7 +74,15 @@ button { font: inherit; }
     border-radius: 50%;
     box-shadow: 0 14px 32px #40367015;
 }
-.profile-image { display: block; width: clamp(134px, 24vw, 254px); height: auto; border-radius: 50%; }
+.profile-image {
+    display: block;
+    width: clamp(134px, 24vw, 254px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 50%;
+}
 h1, h2, h3, p { margin-top: 0; }
 h1, h2 { font-family: Georgia, serif; font-weight: normal; letter-spacing: -.04em; }
 h1 { margin-bottom: .8rem; font-size: clamp(2.8rem, 7.5vw, 6.4rem); line-height: .98; }
